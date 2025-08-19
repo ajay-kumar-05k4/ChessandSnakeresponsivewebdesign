@@ -1,0 +1,93 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: #f8f9fa;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+/* Base board grid */
+.board {
+  display: grid;
+  grid-template-columns: repeat(8, 80px);  /* Increased size */
+  grid-template-rows: repeat(8, 80px);
+  border: 3px solid #333;
+}
+
+/* Each cell base */
+.cell {
+  width: 80px;
+  height: 80px;
+}
+
+/* Large screen: Chessboard */
+@media (min-width: 768px) {
+  .cell {
+    background-color: #f0d9b5;
+  }
+
+  /* Black cells pattern */
+  .cell:nth-child(odd):nth-child(-n+8),
+  .cell:nth-child(even):nth-child(n+9):nth-child(-n+16),
+  .cell:nth-child(odd):nth-child(n+17):nth-child(-n+24),
+  .cell:nth-child(even):nth-child(n+25):nth-child(-n+32),
+  .cell:nth-child(odd):nth-child(n+33):nth-child(-n+40),
+  .cell:nth-child(even):nth-child(n+41):nth-child(-n+48),
+  .cell:nth-child(odd):nth-child(n+49):nth-child(-n+56),
+  .cell:nth-child(even):nth-child(n+57):nth-child(-n+64) {
+    background-color: #b58863;
+  }
+}
+
+/* Small screen: Snakeboard */
+@media (max-width: 767px) {
+  .cell {
+    background-color: #c8e6c9;
+  }
+
+  /* Row 1 - Left to Right */
+  .cell:nth-child(odd):nth-child(-n+8) {
+    background-color: #388e3c;
+  }
+
+  /* Row 2 - Right to Left */
+  .cell:nth-child(even):nth-child(n+9):nth-child(-n+16) {
+    background-color: #388e3c;
+  }
+
+  /* Row 3 - Left to Right */
+  .cell:nth-child(odd):nth-child(n+17):nth-child(-n+24) {
+    background-color: #388e3c;
+  }
+
+  /* Row 4 - Right to Left */
+  .cell:nth-child(even):nth-child(n+25):nth-child(-n+32) {
+    background-color: #388e3c;
+  }
+
+  /* Row 5 - Left to Right */
+  .cell:nth-child(odd):nth-child(n+33):nth-child(-n+40) {
+    background-color: #388e3c;
+  }
+
+  /* Row 6 - Right to Left */
+  .cell:nth-child(even):nth-child(n+41):nth-child(-n+48) {
+    background-color: #388e3c;
+  }
+
+  /* Row 7 - Left to Right */
+  .cell:nth-child(odd):nth-child(n+49):nth-child(-n+56) {
+    background-color: #388e3c;
+  }
+
+  /* Row 8 - Right to Left */
+  .cell:nth-child(even):nth-child(n+57):nth-child(-n+64) {
+    background-color: #388e3c;
+  }
+}
